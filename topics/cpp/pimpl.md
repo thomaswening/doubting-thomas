@@ -2,7 +2,7 @@
 title: Pimpl (pointer to implementation)
 area: cpp
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-05
 prerequisites: [cpp/copy-and-move, cpp/raii-and-ownership, cpp/linkage-and-storage-duration, c/opaque-handles]
 related: [cpp/constructors, cpp/abi-and-shared-libraries, cpp/three-way-comparison]
 projects: [tante]
@@ -32,6 +32,7 @@ tags: [cpp, pimpl, incomplete-type, unique-ptr, header, compilation-firewall, ru
 - <a id="c8"></a>**C8.** Pimpl costs one heap allocation each time an object is created or copied, plus one pointer indirection on each access to its data. A move costs only a pointer copy and cannot throw.
 - <a id="c9"></a>**C9.** Because the header holds only a pointer, `sizeof` of the class stays the same when `Impl` changes: changing `Impl` recompiles only the `.cpp` and does not change the class's binary layout.
 - <a id="c10"></a>**C10.** The alternative without a heap allocation reserves fixed, aligned storage of a chosen size inside the class and checks in the `.cpp` with `static_assert(sizeof(mpz_t) <= size)` that the hidden type fits. It saves the allocation but hard-codes a size in the header that a new library version can outgrow.
+- <a id="c11"></a>**C11.** Each `.cpp` file is compiled on its own, and the compiler sees only what that file includes. A file that only creates, copies and calls an `Integer` needs `Integer`'s size and its member functions' declarations. Both are in the header. The code that touches `Impl` and `mpz_t` is compiled once, in `integer.cpp`, and the linker connects the calls to it. So `main.cpp` compiles without `gmp.h`, but the program still links against GMP.
 
 ## Explanation
 
@@ -90,7 +91,11 @@ flowchart LR
     cpp --> gmp["gmp.h"]
 ```
 
-Only `integer.cpp` reaches `gmp.h`. Every other file sees a class that holds one pointer. That pointer is the [opaque handle](../c/opaque-handles.md) of C, owned by a `unique_ptr` instead of a hand-written wrapper ([RAII](raii-and-ownership.md#c6)).
+Only `integer.cpp` reaches `gmp.h`. Every other file sees a class that holds one pointer.
+
+The header still names `Impl`, and `Impl` holds an `mpz_t`. So why doesn't `main.cpp` need `gmp.h`? Because the fact that `Impl` holds an `mpz_t` is written only in `integer.cpp`, and no other file includes `integer.cpp`. The compiler handles each `.cpp` file on its own ([C11](#c11)). For `main.cpp` it needs two things. It needs the size of an `Integer`, which is one pointer, to make room on the stack. And it needs the signatures of the members `main.cpp` calls, such as `Integer(long)` and `~Integer()`. For each call it emits "call `Integer::Integer(long)`" without knowing what that function does. The bodies, the only code that reads `impl_->value`, are compiled once, from `integer.cpp`, with `gmp.h`. Then the linker joins the two object files. This is like calling a method from another assembly in C#: you compile against its signature, not its body.
+
+So GMP doesn't disappear from the build. Its header moves from compile time in every file to compile time in one file. Its library is still linked into the final program. That pointer is the [opaque handle](../c/opaque-handles.md) of C, owned by a `unique_ptr` instead of a hand-written wrapper ([RAII](raii-and-ownership.md#c6)).
 
 The .NET counterparts are a public facade class that forwards to an `internal` implementation class, and `SafeHandle`, which wraps a native handle and releases it ([opaque handles C6](../c/opaque-handles.md#c6)). Pimpl combines both. The facade is the public class, the implementation is `Impl`. The `unique_ptr` releases it like `SafeHandle` does, but deterministically at the end of scope.
 
@@ -245,6 +250,15 @@ Expected output on a 64-bit platform:
 
 `sizeof(Integer)` is 8: one pointer ([C9](#c9)). `std::make_unique<Impl>(*other.impl_)` creates a new `Impl` with `Impl`'s copy constructor, which asks the library for a copy of the value ([C6](#c6)). Assigning the new `unique_ptr` to `impl_` deletes the old `Impl`, or nothing if `impl_` was null ([C7](#c7)).
 
+`main.cpp` compiles on its own even when `num.h` isn't on the include path. Without `integer.o` the link fails, because the calls have nothing to point at ([C11](#c11)):
+
+```text
+g++ -std=c++20 -c main.cpp                      # works: num.h not needed
+g++ -std=c++20 -c integer.cpp                   # the only compile that needs num.h
+g++ main.o integer.o -o app                     # links
+g++ main.o -o app                               # undefined reference to `Integer::Integer(long)'
+```
+
 Leave out the destructor declaration from `integer.h`, and `main.cpp` no longer compiles ([C5](#c5)):
 
 ```cpp
@@ -301,6 +315,14 @@ Writing `Integer(Integer&&) noexcept = default;` inside the class gives the same
    <details><summary>Solution</summary>
 
    `Integer b = std::move(a); a = b;`. After the move, `a.impl_` is null, and `*impl_` dereferences null ([C7](#c7)).
+
+   </details>
+
+4. **Explain.** `integer.h` declares `struct Impl;`, and `Impl` holds an `mpz_t`. Why does `main.cpp` compile without `gmp.h`?
+
+   <details><summary>Solution</summary>
+
+   `main.cpp` never sees `Impl`'s definition. That is in `integer.cpp`, which nothing includes. `main.cpp` only needs `Integer`'s size, one pointer, and the declarations of the members it calls. The bodies that use `mpz_t` are compiled once, in `integer.cpp`, and the linker connects the calls to them. GMP's library is still linked into the program ([C11](#c11)).
 
    </details>
 
