@@ -2,7 +2,7 @@
 title: Antipodal quotients and real projective space
 area: topology
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-06
 prerequisites: [topology/gluing-balls-into-spheres]
 related: [topology/su2-double-cover-of-so3]
 projects: []
@@ -48,7 +48,7 @@ Look at the antipodal identification in the two-ball picture of $S^3$ ([C4](#c4)
 - If the point is inside ball 2 ($a < 0$), its antipode has $-a > 0$: it is inside ball 1, drawn at $-v$. The cousin sits in the other ball, reflected through the centre.
 - If the point is on the shared boundary ($a = 0$), its antipode has $-a = 0$ too: it stays on the boundary sphere, at the opposite point $-v$.
 
-![Antipodal pairs in the two-ball picture](images/antipodal-pairs.svg)
+![Antipodal pairs in the two-ball picture](figures/antipodal-pairs.svg)
 
 So the answer to "does each point have a cousin in each ball?" is yes, with one qualification: for a boundary point, both members of the pair are on the shared boundary. Compare with the gluing, which paired the boundary point $p$ of ball 1 with $p$ itself in ball 2 (the grey dashed lines in the figure). The antipodal identification pairs $p$ with $-p$ (the orange dotted line).
 

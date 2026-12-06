@@ -2,7 +2,7 @@
 title: Gluing two balls into a sphere
 area: topology
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-06
 prerequisites: []
 related: [topology/real-projective-space, topology/su2-double-cover-of-so3]
 projects: []
@@ -45,7 +45,7 @@ $S^3$ can't be drawn in our space directly. The rest of this note builds a pictu
 
 Take two closed disks, and imagine them stacked, one floating above the other. Now declare: each point on the rim of the upper disk **is** the point on the rim directly below it. Not "is close to" or "is joined by a thread to": the two copies are one point ([C2](#c2)). Points inside the disks are left alone. The interior of disk 1 and the interior of disk 2 are still two separate regions.
 
-![Two stacked disks whose rims are identified, with the loop through both centres](images/two-disks.svg)
+![Two stacked disks whose rims are identified, with the loop through both centres](figures/two-disks.svg)
 
 Why is the result a sphere? Push the centre of the upper disk up, so that it bulges into a dome, and the centre of the lower disk down into a bowl. Since their rims are already one circle, dome and bowl together form a closed surface: a sphere. In coordinates, a point $(x, y, z)$ of $S^2$ with $z \ge 0$ is drawn in disk 1 at $(x, y)$, a point with $z \le 0$ in disk 2 at $(x, y)$. Points with $z = 0$ have $x^2 + y^2 = 1$, sit on both rims and are drawn in both disks at the same place, exactly as the gluing demands.
 

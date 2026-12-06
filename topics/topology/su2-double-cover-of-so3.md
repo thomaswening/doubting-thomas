@@ -2,7 +2,7 @@
 title: SU(2) as the double cover of SO(3), topologically
 area: topology
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-06
 prerequisites: [topology/gluing-balls-into-spheres, topology/real-projective-space]
 related: []
 projects: []
@@ -48,7 +48,7 @@ That is the hemisphere model of [real projective space](real-projective-space.md
 
 Now rotate about $z$ by an angle $t$ that grows from $0$ to $2\pi$ ([C7](#c7)). Up to $t = \pi$, the drawn point moves from the centre straight up to the boundary point $\pi \hat z$. After that, the rotation by $t$ about $\hat z$ is drawn as the rotation by $2\pi - t$ about $-\hat z$, so the drawn point continues from the opposite boundary point $-\pi \hat z$ and moves back up to the centre. As in the [hemisphere model](real-projective-space.md#c5), the jump is in the drawing only. The rotation changes continuously, and at $t = 2\pi$ it is the identity again: a closed loop.
 
-![The 2π loop in the rotation ball](images/rotation-ball.svg)
+![The 2π loop in the rotation ball](figures/rotation-ball.svg)
 
 Why can't this loop be contracted ([C9](#c9))? Try to deform it. The loop must cross the boundary somewhere, and where it leaves at $y$ it must come back in at $-y$. You can move the crossing point around on the boundary sphere, but its partner moves to the opposite side with it. They can never meet, so you can't pull the crossing back into the interior. A deformation can create new crossings, but only in pairs: push a piece of the loop out through the boundary, and it has to come back in. Removing crossings also goes in pairs. So the number of crossings stays odd, and a loop with an odd number of crossings is never a constant loop. This is the geometric idea. The rigorous version uses the fact that paths in SO(3) lift to paths in SU(2), a theorem about covering maps that is a topic of its own.
 
