@@ -49,6 +49,11 @@ Take two closed disks, and imagine them stacked, one floating above the other. N
 
 Why is the result a sphere? Push the centre of the upper disk up, so that it bulges into a dome, and the centre of the lower disk down into a bowl. Since their rims are already one circle, dome and bowl together form a closed surface: a sphere. In coordinates, a point $(x, y, z)$ of $S^2$ with $z \ge 0$ is drawn in disk 1 at $(x, y)$, a point with $z \le 0$ in disk 2 at $(x, y)$. Points with $z = 0$ have $x^2 + y^2 = 1$, sit on both rims and are drawn in both disks at the same place, exactly as the gluing demands.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/two-disks-to-sphere-dark.svg">
+  <img src="figures/two-disks-to-sphere-light.svg" alt="Left: two stacked disks D1 and D2 with their rims identified. Right: the sphere they become. D1 bulges up into the northern hemisphere with O1 at the top, D2 down into the southern hemisphere with O2 at the bottom, and the shared rim becomes the equator.">
+</picture>
+
 Bending a flat disk into a dome changes its distances and angles, so the two spaces are not the same geometrically. They are the same *topologically*: there is a homeomorphism between them ([C5](#c5)), a continuous bijection with a continuous inverse. Here it is the vertical projection from the hemisphere onto the disk. Topology only asks which points are close to which, and the projection keeps that.
 
 ### Crossing the seam
@@ -67,6 +72,20 @@ It is contractible in two ways:
 
 1. **Look at it as an equator.** A great circle is the equator for a suitable choice of poles. Take as pole the point $E$ on the equator halfway between $N$ and $S$. Our loop is then the equator with respect to $E$. Slide it up through the circles of latitude around $E$ until it shrinks to $E$.
 2. **Push it into one disk.** This is the one that generalises. The half of the loop in disk 2, the diameter $N \to O_2 \to S$, has both ends on the rim. Slide each of its points along a straight line in disk 2 to the rim half-circle $N \to E \to S$, keeping $N$ and $S$ fixed. When this is done, that half lies on the rim, and rim points belong to disk 1 too. Now the whole loop lies in disk 1, and shrinks to $O_1$.
+
+Way 1, seen from above $E$. The loop is the outer circle, and it shrinks through the circles of latitude to $E$:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/great-circle-from-e-dark.svg">
+  <img src="figures/great-circle-from-e-light.svg" alt="The sphere seen from above the point E. The loop through O1, N, O2 and S is the outer circle. Dashed circles of latitude around E show it shrinking to E, with arrows pointing inwards.">
+</picture>
+
+Way 2, in the two-disk picture:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/push-into-one-disk-dark.svg">
+  <img src="figures/push-into-one-disk-light.svg" alt="Three panels of the two stacked disks. 1: the loop runs along the diameter S, O1, N in disk 1 and back along the diameter N, O2, S in disk 2. 2: in disk 2 the diameter slides along straight lines onto the front rim half-circle from N through E to S, with N and S fixed. That half-circle is shared, so it is drawn in disk 1 too. 3: the whole loop now lies in disk 1 and shrinks to O1 through smaller copies of itself.">
+</picture>
 
 Why is step 2 continuous? Three facts make it so:
 
@@ -93,6 +112,11 @@ The contraction is the same as on the sphere, step 2 ([C8](#c8)):
 3. Now that part lies on the shared boundary sphere, so it lies in ball 1 too.
 4. The whole loop now lies in the closed ball 1.
 5. Shrink it to $O_1$ along straight lines in ball 1.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/push-into-one-ball-dark.svg">
+  <img src="figures/push-into-one-ball-light.svg" alt="The same three panels with two balls, each drawn with its equator. 1: the loop along the diameters of ball 1 and ball 2 through N and S. 2: the part in ball 2 slides onto the front half of a great circle of the boundary sphere from N through E to S, which is also in ball 1. 3: the loop lies in ball 1 and shrinks to O1.">
+</picture>
 
 The deformation is continuous for the three reasons given for the disks. Each stage is continuous inside each ball. The endpoints $N$ and $S$ hold the pieces together. Continuity in the glued space is checked ball by ball.
 
