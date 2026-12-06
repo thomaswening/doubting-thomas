@@ -61,9 +61,21 @@ Because every interior point of ball 2 has its partner in ball 1, ball 2 adds no
 
 So $\mathbb{RP}^3$ is a single closed ball whose opposite boundary points are identified. The same argument works in every dimension, with the upper hemisphere of $S^n$ drawn as $B^n$.
 
+For $n = 2$, where it can be drawn:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/rp2-hemisphere-model-dark.svg">
+  <img src="figures/rp2-hemisphere-model-light.svg" alt="Left: the sphere S^2 with its upper hemisphere shaded. A dotted line through the centre joins a point x in the lower hemisphere to its antipode -x in the upper one. A second line joins two opposite equator points y and -y. Right: the hemisphere model, a disk seen from above. Only -x is drawn, as the upper member of its pair. The rim points y and -y are both drawn and are one point.">
+</picture>
+
 ### Paths in the hemisphere model
 
 Follow a path on $S^n$ that crosses from the upper hemisphere into the lower one at an equator point $y$ ([C5](#c5)). In the hemisphere model, only upper-hemisphere representatives are drawn. Just after crossing, the path is at points with $a < 0$, which are drawn by their antipodes, near $-y$. So the drawn path reaches the boundary at $y$ and continues from the opposite boundary point $-y$.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/rp2-crossing-the-equator-dark.svg">
+  <img src="figures/rp2-crossing-the-equator-light.svg" alt="Left: a path on S^2 that runs down from the upper hemisphere, crosses the equator at y and goes on into the lower hemisphere. Right: its drawing in the disk. The upper part runs out to the rim at y. The lower part, drawn by antipodes, starts at the opposite rim point -y and runs inwards.">
+</picture>
 
 This looks like a jump, but in $\mathbb{RP}^n$ it isn't one: $y$ and $-y$ are the same point. The jump belongs to the drawing, just as a flight across the date line "jumps" from the right edge of a world map to the left edge.
 
@@ -71,9 +83,19 @@ This looks like a jump, but in $\mathbb{RP}^n$ it isn't one: $y$ and $-y$ are th
 
 Take a path on $S^n$ from a point $x$ to its antipode $-x$, say half a great circle ([C6](#c6)). In $S^n$ it is not closed: it ends somewhere else. Apply $\pi$: start and end become the pair $\{x, -x\}$, which is one point of $\mathbb{RP}^n$. The image is a closed loop.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/rp2-half-circle-loop-dark.svg">
+  <img src="figures/rp2-half-circle-loop-light.svg" alt="Left: half a great circle on S^2 from an equator point y over the top to the opposite point -y. It is not closed. Right: in the hemisphere model it is the diameter from y to -y, and since y and -y are one point of RP^2, it is a closed loop.">
+</picture>
+
 ## Examples
 
 **$\mathbb{RP}^1$ is a circle** ([C7](#c7)). Take the circle $S^1$ and identify opposite points. The upper half-circle contains one member of each pair, except for the pair of endpoints $(1, 0)$ and $(-1, 0)$, which are identified with each other. Flattened, the upper half-circle is the segment $[-1, 1]$, and identifying its two ends gives a circle again. In angle terms: an angle $\varphi$ and $\varphi + \pi$ are identified, so angles only count modulo $\pi$, and the interval $[0, \pi]$ with its ends glued is a circle.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/rp1-circle-dark.svg">
+  <img src="figures/rp1-circle-light.svg" alt="Three panels. 1: the circle S^1 with three antipodal pairs joined by dotted lines through the centre; the upper member of each pair is filled, the lower one hollow. 2: only the upper half-circle is kept, from phi = 0 to phi = pi, and its two ends are identified. 3: the result is again a circle, with 0 and pi as one point.">
+</picture>
 
 **$\mathbb{RP}^2$ as a disk.** The hemisphere model of $\mathbb{RP}^2$ is a disk with opposite rim points identified. A path that leaves through the rim at the "east" point re-enters at the "west" point. Unlike the circle, this can't be built in ordinary space without the surface passing through itself, so it is easier to work with the disk picture than to try to visualise the result.
 
