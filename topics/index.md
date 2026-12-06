@@ -5,6 +5,7 @@
 - [Algebra](algebra/index.md): exact computation with polynomials and fractions of polynomials, as computer-algebra systems do it.
 - [C](c/index.md): the C language as seen from C# and C++, especially what C interfaces look like.
 - [C++](cpp/index.md): C++ language and build concepts, compared with .NET.
+- [Web](web/index.md): how a browser represents, shows and changes a page, as seen by scripts that run inside it.
 - [Cryptography](cryptography/index.md): turning passwords into keys and encrypting data so that tampering is detected.
 - [.NET](dotnet/index.md): C# and .NET runtime concepts: unsafe code and pointers, keeping secrets out of reach in memory, JSON serialization with System.Text.Json, and culture-dependent formatting.
 - [Windows](windows/index.md): Windows services and Win32 APIs as seen from .NET: data protection, calling native code, the clipboard, synthetic input and where applications keep their data.
