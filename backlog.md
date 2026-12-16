@@ -102,7 +102,3 @@ Each entry is one line under its area: the proposed note id in backticks, the qu
 ## refactoring
 
 - `refactoring/effect-reasoning`: how to find what a change to legacy code can affect (return values, changed arguments, fields and static data, overrides, events, and WPF bindings that name a property in a string), Feathers's effect sketches, and pinch points as the place to test. *Working Effectively with Legacy Code*, chapters 11 and 12. Came up in the review of [PR #58](https://github.com/thomaswening/doubting-thomas/pull/58) (`refactoring/characterization-tests`, claim C6, "What could the change affect?"), Claude session at work, 2026-11-16.
-
-## audio
-
-- `audio/compression-and-sidechain`: what a compressor does (threshold, ratio, attack, release, knee, gain reduction), and sidechain compression: a compressor that listens to another track to decide when to turn its own down, as when the kick ducks the bass in dance music to keep the low end clear. Came up in session 4 of [studio-notes](https://github.com/thomaswening/studio-notes/blob/main/log.md) (sidechaining a bass to the kick in Ableton Live).
