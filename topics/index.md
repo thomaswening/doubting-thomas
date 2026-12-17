@@ -14,3 +14,5 @@
 - [Testing](testing/index.md): how tests show that results are right, and what they can't show.
 - [Design](design/index.md): choices in how code is shaped that hold in any language, compared across C# and C++.
 - [Documentation](documentation/index.md): how project and user documentation is organised, and how vocabularies are described.
+- [Bash](bash/index.md): the shell as used in scripts and CI: streams, redirection and pipes.
+- [Fortran](fortran/index.md): reading and porting Fortran programs, from FORTRAN 77 to modern free form.
