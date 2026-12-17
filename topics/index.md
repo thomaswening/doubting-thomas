@@ -14,3 +14,4 @@
 - [Testing](testing/index.md): how tests show that results are right, and what they can't show.
 - [Design](design/index.md): choices in how code is shaped that hold in any language, compared across C# and C++.
 - [Documentation](documentation/index.md): how project and user documentation is organised, and how vocabularies are described.
+- [Gradle](gradle/index.md): the build tool of Android and Kotlin, compared with MSBuild and NuGet.
