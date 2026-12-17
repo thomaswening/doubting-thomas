@@ -16,3 +16,5 @@
 - [Choosing an integer type in C++](integer-types.md): platform-dependent widths, `long` on Windows and Linux, `<cstdint>`, `size_t`, and why unsigned is for bits and sizes.
 - [enum and enum class](scoped-enums.md): scoped and unscoped enumerations, conversions, values without a name, counting enumerators, and `-Wswitch`.
 - [std::optional](optional.md): a value that may be missing, checked and unchecked access, and C#'s `Nullable<T>`.
+- [Pimpl (pointer to implementation)](pimpl.md): hiding a C library's type behind a `unique_ptr` to a struct defined only in the `.cpp`, and the rule of five it brings.
+- [Three-way comparison (operator<=>)](three-way-comparison.md): C++20's `<=>` and `==`, the operators derived from them, and strong, weak and partial orderings.
