@@ -15,3 +15,5 @@
 - [Design](design/index.md): choices in how code is shaped that hold in any language, compared across C# and C++.
 - [Requirements](requirements/index.md): how requirements are worded so that each one can be tested.
 - [Documentation](documentation/index.md): how project and user documentation is organised, and how vocabularies are described.
+- [Android](android/index.md): how Android installs, updates and trusts apps.
+- [GitHub](github/index.md): how GitHub repositories, permissions and Actions secrets work.
