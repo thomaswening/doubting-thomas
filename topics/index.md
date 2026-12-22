@@ -13,4 +13,5 @@
 - [Refactoring](refactoring/index.md): changing legacy code safely, from getting it under test to restructuring large parts step by step.
 - [Testing](testing/index.md): how tests show that results are right, and what they can't show.
 - [Design](design/index.md): choices in how code is shaped that hold in any language, compared across C# and C++.
+- [Requirements](requirements/index.md): how requirements are worded so that each one can be tested.
 - [Documentation](documentation/index.md): how project and user documentation is organised, and how vocabularies are described.
